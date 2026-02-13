@@ -24,7 +24,7 @@ env/
 Thumbs.db
 
 # Data and model caches
-data/
+/data/
 *.pt
 *.pth
 *.pkl
