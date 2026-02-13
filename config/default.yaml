@@ -1,0 +1,47 @@
+# CLIP Linear Probe Evaluation - Default Configuration
+# ====================================================
+
+# CLIP model settings
+model:
+  # Model name: one of RN50, RN101, RN50x4, RN50x16, RN50x64,
+  #   ViT-B/32, ViT-B/16, ViT-L/14, ViT-L/14@336px
+  name: "ViT-B/32"
+  # Device: "cuda", "cpu", or "auto" (auto-detect)
+  device: "auto"
+
+# Dataset settings
+dataset:
+  # Dataset name (currently supported: cifar100)
+  name: "cifar100"
+  # Root directory for dataset download/cache
+  root: "~/.cache"
+  # Batch size for feature extraction DataLoaders
+  batch_size: 100
+  # Number of DataLoader workers
+  num_workers: 2
+
+# Classifier settings
+classifier:
+  # Inverse regularization strength (higher = less regularization)
+  # Should be tuned via hyperparameter sweep on a validation set
+  C: 0.316
+  # Maximum number of solver iterations
+  max_iter: 1000
+  # Random seed for reproducibility
+  random_state: 0
+  # Solver algorithm (lbfgs works well for multiclass)
+  solver: "lbfgs"
+
+# Feature extraction settings
+features:
+  # Whether to L2-normalize features before classification
+  normalize: true
+  # Path to save/load cached features (empty = no caching)
+  cache_dir: ""
+
+# Output settings
+output:
+  # Directory to save evaluation results
+  results_dir: "results"
+  # Whether to save the trained classifier
+  save_classifier: false
